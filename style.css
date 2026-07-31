@@ -1,16 +1,15 @@
 /* ================================================================
    www.nysha4real.com — old web (GeoCities / Netscape era)
-   Без анимаций. Контент прижат влево. RGB-моменты статикой.
+   Без анимаций. Контент прижат влево. Текст белый, цвет — только
+   у заголовков, ссылок и названий соцсетей.
    ================================================================ */
 
 /* ---------------- FONTS ---------------- */
-@font-face { font-family:"ImpactLocal";   src:url("assets/fonts/Impact.ttf") format("truetype"); font-display:swap; }
-@font-face { font-family:"Pixel8";        src:url("assets/fonts/progresspixel8bit.ttf") format("truetype"); font-display:swap; }
-@font-face { font-family:"Pixel8Pab";     src:url("assets/fonts/progresspixel8bitpab.ttf") format("truetype"); font-display:swap; }
-@font-face { font-family:"Tokushu";       src:url("assets/fonts/Tokushupikuseru-Regular.otf") format("opentype"); font-display:swap; }
-@font-face { font-family:"Haipa";         src:url("assets/fonts/HaipapikuseruFinale-Regular.otf") format("opentype"); font-display:swap; }
-/* латиница онли — только для роблокс-темы */
-@font-face { font-family:"RobloxOld";     src:url("assets/fonts/OldRobloxFont.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"ImpactLocal"; src:url("assets/fonts/Impact.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"Pixel8";      src:url("assets/fonts/progresspixel8bit.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"Pixel8Pab";   src:url("assets/fonts/progresspixel8bitpab.ttf") format("truetype"); font-display:swap; }
+@font-face { font-family:"Tokushu";     src:url("assets/fonts/Tokushupikuseru-Regular.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Haipa";       src:url("assets/fonts/HaipapikuseruFinale-Regular.otf") format("opentype"); font-display:swap; }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 
@@ -22,7 +21,7 @@ body {
 }
 
 /* ================================================================
-   ОКНО БРАУЗЕРА (Win98 / Netscape chrome)
+   ОКНО БРАУЗЕРА
    ================================================================ */
 .win {
   max-width:1000px; margin:0 auto;
@@ -55,7 +54,6 @@ body {
   border-bottom:1px solid #808080;
 }
 .menubar span { margin-right:12px; }
-.menubar u { text-decoration:underline; }
 .toolbar { display:flex; gap:14px; flex-wrap:wrap; }
 .toolbar b { font-weight:normal; }
 
@@ -76,16 +74,15 @@ body {
 }
 
 /* ================================================================
-   СТРАНИЦА ВНУТРИ ОКНА
+   СТРАНИЦА
    ================================================================ */
-.viewport {
-  background:#000;
-  border:2px inset #808080;
-  padding:0;
-}
+.viewport { background:#000; border:2px inset #808080; }
 .page { padding:18px 22px 30px; text-align:left; }
 
-/* ---------------- ХЕДЕР: только надпись, без фона ---------------- */
+/* блок с обтеканием картинок */
+.blk { overflow:hidden; }
+
+/* ---------------- ХЕДЕР ---------------- */
 header.head {
   padding:26px 0 18px;
   background:none; border:none;
@@ -94,50 +91,61 @@ header.head {
 #dodge {
   display:inline-block;
   font-family:"ImpactLocal",Impact,"Arial Black",sans-serif;
-  font-weight:normal; font-style:normal;
   font-size:clamp(30px,6.6vw,74px);
   line-height:1.05; letter-spacing:1px;
   color:#fff; text-decoration:none; white-space:nowrap;
   text-shadow:3px 3px 0 #000;
 }
 
-/* ---------------- RGB-полоса вместо <hr> ---------------- */
-.rgbbar {
-  height:7px; border:1px solid #000; margin:16px 0;
+/* ---------------- РАЗДЕЛИТЕЛИ (каждый свой) ---------------- */
+.rgbbar { height:7px; border:1px solid #000; margin:16px 0; }
+
+.rgbbar.b1 {                       /* классическая радуга */
   background:linear-gradient(90deg,
     #ff0000 0 14.2%, #ff7f00 14.2% 28.4%, #ffff00 28.4% 42.6%,
     #00ff00 42.6% 56.8%, #0000ff 56.8% 71%, #4b0082 71% 85.2%, #9400d3 85.2% 100%);
 }
-.rgbbar.thin { height:4px; margin:12px 0; }
+.rgbbar.b2 {                       /* мягкий переход циан-магента */
+  height:6px;
+  background:linear-gradient(90deg,#00ffff,#0080ff,#8000ff,#ff00ff,#ff0080);
+}
+.rgbbar.b3 {                       /* полосатая, крупными блоками */
+  height:9px;
+  background:linear-gradient(90deg,
+    #00ff00 0 25%, #ffff00 25% 50%, #ff7f00 50% 75%, #ff0000 75% 100%);
+}
+.rgbbar.b4 {                       /* тонкая, зеркальная радуга */
+  height:4px;
+  background:linear-gradient(90deg,
+    #9400d3,#0000ff,#00ff00,#ffff00,#ff0000,#ffff00,#00ff00,#0000ff,#9400d3);
+}
+.rgbbar.b5 {                       /* пиксельная шашка */
+  height:8px;
+  background:repeating-linear-gradient(90deg,
+    #ff0000 0 12px, #ffff00 12px 24px, #00ff00 24px 36px,
+    #00ffff 36px 48px, #ff00ff 48px 60px);
+}
 
 /* ---------------- ТИПОГРАФИКА ---------------- */
 h2.sect {
   font-family:"Tokushu","Pixel8",monospace;
   font-size:clamp(20px,3.4vw,34px);
   color:#ffff00; text-shadow:2px 2px 0 #000;
-  margin:6px 0 10px;
+  margin:6px 0 12px;
 }
 h3.sub {
   font-family:"Haipa","Pixel8",monospace;
   font-size:18px; color:#00ff00; margin:14px 0 6px;
 }
-p, li, td { font-family:"Pixel8Pab",monospace; font-size:15px; line-height:1.65; }
-p { margin:8px 0; max-width:70ch; }
-.c-cyan   { color:#00ffff; }
-.c-yellow { color:#ffff00; }
-.c-green  { color:#00ff00; }
-.c-red    { color:#ff4040; }
-.c-pink   { color:#ff40ff; }
-.c-grey   { color:#a0a0a0; }
-.rgbtext {
-  background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#00ffff,#4b0082,#9400d3);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
+
+/* весь текст — белый */
+p, li, td { font-family:"Pixel8Pab",monospace; font-size:15px; line-height:1.65; color:#fff; }
+p { margin:8px 0; max-width:62ch; }
 .small { font-size:12px; }
 
 /* ---------------- ССЫЛКИ ---------------- */
 a { color:#00ffff; }
-a:visited { color:#ff40ff; }
+a:visited { color:#b98cff; }
 a:hover { color:#ffff00; }
 
 /* ---------------- МЕСТО ПОД КАРТИНКУ ---------------- */
@@ -151,18 +159,28 @@ a:hover { color:#ffff00; }
   text-align:center;
 }
 .imgslot i { font-style:normal; color:#555; margin-top:4px; }
+.imgslot.right { float:right; margin:4px 0 12px 22px; }
 .slot-row { margin:10px 0; }
 
-/* ---------------- СПИСОК ССЫЛОК (соцсети) ---------------- */
+/* ---------------- СПИСОК ССЫЛОК ---------------- */
 ul.links { list-style:none; margin:8px 0; }
 ul.links li { margin:5px 0; font-family:"Pixel8Pab",monospace; font-size:16px; }
 ul.links .tag { color:#808080; }
 ul.links .lbl { display:inline-block; min-width:130px; }
 
+/* фирменные цвета соцсетей */
+.s-yt { color:#ff0000; }                         /* YouTube  */
+.s-tg { color:#29a9eb; }                         /* Telegram */
+.s-sp { color:#1db954; }                         /* Spotify  */
+.s-tt { color:#25f4ee; }                         /* TikTok   */
+.s-st { color:#66c0f4; }                         /* Steam    */
+.s-sc { color:#ff7700; }                         /* SoundCloud */
+.s-ig { color:#e1306c; }                         /* Instagram */
+
 /* ---------------- ПЛЕЕР ---------------- */
 .player {
   border:2px outset #c0c0c0; background:#151515;
-  max-width:640px; margin:10px 0;
+  max-width:600px; margin:10px 0;
 }
 .player .pbar {
   background:linear-gradient(90deg,#00007b,#1084d0); color:#fff;
@@ -170,15 +188,12 @@ ul.links .lbl { display:inline-block; min-width:130px; }
 }
 .player .pbody { padding:10px; }
 
-.now {
-  border:2px inset #808080; background:#000;
-  padding:8px; margin-bottom:10px;
-}
+.now { border:2px inset #808080; background:#000; padding:8px; margin-bottom:10px; }
 .now .t {
   font-family:"Haipa","Pixel8",monospace; font-size:17px; color:#00ff00;
   display:block; margin-bottom:6px; word-break:break-word;
 }
-.now .meta { font-family:"Pixel8",monospace; font-size:11px; color:#808080; }
+.now .meta { font-family:"Pixel8",monospace; font-size:11px; color:#a0a0a0; }
 
 .ctrls { display:flex; gap:5px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
 .ctrls button {
@@ -190,7 +205,7 @@ ul.links .lbl { display:inline-block; min-width:130px; }
 
 .seek { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
 .seek input[type=range] { flex:1; accent-color:#00ff00; }
-.seek .time { font-family:"Pixel8",monospace; font-size:11px; color:#00ffff; min-width:82px; }
+.seek .time { font-family:"Pixel8",monospace; font-size:11px; color:#fff; min-width:82px; }
 
 .tracklist { border:2px inset #808080; background:#000; }
 .tracklist table { width:100%; border-collapse:collapse; }
@@ -200,12 +215,9 @@ ul.links .lbl { display:inline-block; min-width:130px; }
 }
 .tracklist tr:hover td { background:#1e1e2e; }
 .tracklist tr.active td { background:#00007b; color:#ffff00; }
-.tracklist td.num { width:30px; color:#808080; }
+.tracklist td.num { width:30px; color:#a0a0a0; }
 .tracklist td.go { width:66px; text-align:right; }
 .tracklist td.title { cursor:pointer; }
-
-/* ---------------- РОБЛОКС-БЛОК (латиница онли) ---------------- */
-.roblox { font-family:"RobloxOld",Verdana,sans-serif; }
 
 /* ---------------- ПОДВАЛ ---------------- */
 footer.foot {
@@ -213,11 +225,9 @@ footer.foot {
   font-family:"Pixel8Pab",monospace; font-size:15px; color:#fff;
 }
 
-table.tbl { border-collapse:collapse; margin:8px 0; }
-table.tbl td { border:1px solid #404040; padding:4px 9px; }
-
 @media (max-width:620px){
   .page { padding:14px; }
   .toolbar { display:none; }
   ul.links .lbl { min-width:0; display:block; }
+  .imgslot.right { float:none; margin:6px 10px 6px 0; }
 }
