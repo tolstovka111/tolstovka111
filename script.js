@@ -1,113 +1,166 @@
-/* ===================================================================
-   nysha4real.com — 2010s interactions
-   =================================================================== */
+/* ================================================================
+   www.nysha4real.com — old web build. Без анимаций.
+   ================================================================ */
 
-/* ---------- 1. Dodging header title ---------- */
+/* ================================================================
+   СПИСОК ТРЕКОВ  <-- ЗАПОЛНЯЕТСЯ ЗДЕСЬ, БОЛЬШЕ НИГДЕ НЕ ТРОГАТЬ
+   ----------------------------------------------------------------
+   title — название трека (как на SoundCloud)
+   url   — ссылка на трек на SoundCloud (кнопка [SC])
+   file  — mp3 в папке assets/audio/ для проигрывания прямо на сайте.
+           Если файла нет — трек всё равно в списке, кнопка [SC] работает.
+   ================================================================ */
+const TRACKS = [
+  { title: "трек 1 — название",  url: "https://soundcloud.com/nysha4real", file: "assets/audio/01.mp3" },
+  { title: "трек 2 — название",  url: "https://soundcloud.com/nysha4real", file: "assets/audio/02.mp3" },
+  { title: "трек 3 — название",  url: "https://soundcloud.com/nysha4real", file: "assets/audio/03.mp3" },
+  { title: "трек 4 — название",  url: "https://soundcloud.com/nysha4real", file: "assets/audio/04.mp3" },
+  { title: "трек 5 — название",  url: "https://soundcloud.com/nysha4real", file: "assets/audio/05.mp3" }
+];
+
+/* ================================================================
+   1. Убегающая надпись в хедере (без плавности — резко, по-старому)
+   ================================================================ */
 (function () {
-  const header = document.querySelector('header');
+  const head = document.querySelector('header.head');
   const dodge = document.getElementById('dodge');
-  if (!header || !dodge) return;
+  if (!head || !dodge) return;
 
-  document.addEventListener('mousemove', (e) => {
+  document.addEventListener('mousemove', function (e) {
     const r = dodge.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
     const dx = e.clientX - cx;
     const dy = e.clientY - cy;
-    // only react while the cursor is near the header row
-    if (Math.hypot(dx, dy) < r.width / 2 + 80) {
-      const hb = header.getBoundingClientRect();
-      const maxShift = Math.max(0, (hb.width - r.width) / 2 - 12);
-      const dir = dx > 0 ? -1 : 1;               // flee away from the cursor
-      let tx = dir * maxShift * (0.55 + Math.random() * 0.45);
-      tx = Math.max(-maxShift, Math.min(maxShift, tx));
-      dodge.style.transform = `translateX(${tx}px) rotate(${dir * 3}deg)`;
+
+    if (Math.abs(dy) < r.height / 2 + 60 && Math.abs(dx) < r.width / 2 + 90) {
+      const hb = head.getBoundingClientRect();
+      const room = Math.max(0, hb.width - r.width);
+      const dir = dx > 0 ? -1 : 1;                 // убегаем от курсора
+      let tx = dir * room * (0.6 + Math.random() * 0.4);
+      tx = Math.max(-room, Math.min(room, tx));
+      dodge.style.transform = 'translateX(' + Math.round(tx) + 'px)';
     }
   });
-  // reset toward center when the cursor leaves the header
-  header.addEventListener('mouseleave', () => {
+
+  head.addEventListener('mouseleave', function () {
     dodge.style.transform = 'translateX(0)';
   });
 })();
 
-/* ---------- 2. Floating meme decor ---------- */
+/* ================================================================
+   2. Плеер
+   ================================================================ */
 (function () {
-  const layer = document.getElementById('floaters');
-  if (!layer) return;
-  const memes = [
-    'epicface.png', 'trollface.png', 'lolface.png', 'dealwithit.png',
-    'creeper.png', 'dirtblock.png', 'awesome-shades.png', 'pixeltex.png',
-    'scared.png', 'chibi-troll.png', 'soundcloud-icon.png'
-  ];
-  const N = 16;
-  for (let i = 0; i < N; i++) {
-    const img = document.createElement('img');
-    img.className = 'floater';
-    img.src = 'assets/img/' + memes[i % memes.length];
-    img.alt = '';
-    const size = 50 + Math.random() * 90;
-    img.style.width = size + 'px';
-    img.style.left = Math.random() * 96 + 'vw';
-    img.style.top = Math.random() * 92 + 'vh';
-    img.style.animationDuration = (5 + Math.random() * 9) + 's';
-    img.style.animationDelay = (-Math.random() * 8) + 's';
-    img.style.opacity = 0.55 + Math.random() * 0.4;
-    layer.appendChild(img);
-  }
-})();
+  const listEl = document.getElementById('tracklist');
+  if (!listEl) return;
 
-/* ---------- 3. Sparkle cursor trail ---------- */
-(function () {
-  const chars = ['✦', '★', '✧', '♥', '☆', '✿'];
-  const colors = ['#ff00e6', '#00ffff', '#39ff14', '#fff600', '#7a00ff'];
-  let last = 0;
-  document.addEventListener('mousemove', (e) => {
-    const now = Date.now();
-    if (now - last < 45) return;      // throttle
-    last = now;
-    const s = document.createElement('span');
-    s.textContent = chars[(Math.random() * chars.length) | 0];
-    s.style.cssText =
-      `position:fixed;left:${e.clientX}px;top:${e.clientY}px;z-index:9999;` +
-      `pointer-events:none;font-size:${12 + Math.random() * 14}px;` +
-      `color:${colors[(Math.random() * colors.length) | 0]};` +
-      `text-shadow:0 0 4px #000;transition:all .8s ease-out;transform:translate(-50%,-50%)`;
-    document.body.appendChild(s);
-    requestAnimationFrame(() => {
-      s.style.top = (e.clientY + 40) + 'px';
-      s.style.opacity = '0';
-      s.style.fontSize = '4px';
-    });
-    setTimeout(() => s.remove(), 850);
+  const titleEl = document.getElementById('np-title');
+  const metaEl = document.getElementById('np-meta');
+  const timeEl = document.getElementById('np-time');
+  const seekEl = document.getElementById('np-seek');
+  const volEl = document.getElementById('np-vol');
+  const noteEl = document.getElementById('audio-note');
+
+  const audio = new Audio();
+  audio.volume = 0.8;
+  let current = -1;
+  let seeking = false;
+
+  /* ---- построить таблицу ---- */
+  TRACKS.forEach(function (t, i) {
+    const tr = document.createElement('tr');
+    tr.dataset.i = i;
+
+    const num = document.createElement('td');
+    num.className = 'num';
+    num.textContent = String(i + 1).padStart(2, '0') + '.';
+
+    const title = document.createElement('td');
+    title.className = 'title';
+    title.textContent = t.title;
+    title.addEventListener('click', function () { play(i); });
+
+    const go = document.createElement('td');
+    go.className = 'go';
+    const a = document.createElement('a');
+    a.href = t.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = '[SC]';
+    go.appendChild(a);
+
+    tr.appendChild(num); tr.appendChild(title); tr.appendChild(go);
+    listEl.appendChild(tr);
   });
-})();
 
-/* ---------- 4. Visitor counter (fake, persisted) ---------- */
-(function () {
-  const el = document.getElementById('counter');
-  if (!el) return;
-  let n = parseInt(localStorage.getItem('n4r_hits') || '', 10);
-  if (!n) n = 420690 + ((Math.random() * 5000) | 0);
-  n += 1;
-  localStorage.setItem('n4r_hits', String(n));
-  el.textContent = String(n).padStart(7, '0');
-})();
+  function mmss(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    const m = Math.floor(s / 60);
+    const r = Math.floor(s % 60);
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
 
-/* ---------- 5. Music toggle (drop assets/audio/bg.mp3 to enable) ---------- */
-(function () {
-  const btn = document.getElementById('music-btn');
-  if (!btn) return;
-  const audio = new Audio('assets/audio/bg.mp3');
-  audio.loop = true;
-  let on = false;
-  btn.addEventListener('click', () => {
-    on = !on;
-    if (on) {
-      audio.play().catch(() => {});
-      btn.textContent = '♪ MUSIC: ON';
-    } else {
-      audio.pause();
-      btn.textContent = '♪ MUSIC: OFF';
+  function mark(i) {
+    Array.prototype.forEach.call(listEl.rows, function (row) {
+      row.classList.toggle('active', Number(row.dataset.i) === i);
+    });
+  }
+
+  function play(i) {
+    if (i < 0 || i >= TRACKS.length) return;
+    current = i;
+    const t = TRACKS[i];
+    audio.src = t.file;
+    audio.play().catch(function () {
+      metaEl.textContent = 'файл ' + t.file + ' не найден — жми [SC]';
+    });
+    titleEl.textContent = t.title;
+    metaEl.textContent = 'играет...';
+    mark(i);
+  }
+
+  document.getElementById('btn-play').addEventListener('click', function () {
+    if (current === -1) { play(0); return; }
+    if (audio.paused) { audio.play().catch(function () {}); metaEl.textContent = 'играет...'; }
+    else { audio.pause(); metaEl.textContent = 'пауза'; }
+  });
+
+  document.getElementById('btn-stop').addEventListener('click', function () {
+    audio.pause(); audio.currentTime = 0;
+    metaEl.textContent = 'стоп';
+  });
+
+  document.getElementById('btn-next').addEventListener('click', function () {
+    play(current + 1 >= TRACKS.length ? 0 : current + 1);
+  });
+
+  document.getElementById('btn-prev').addEventListener('click', function () {
+    play(current - 1 < 0 ? TRACKS.length - 1 : current - 1);
+  });
+
+  volEl.addEventListener('input', function () { audio.volume = volEl.value / 100; });
+
+  seekEl.addEventListener('input', function () { seeking = true; });
+  seekEl.addEventListener('change', function () {
+    if (audio.duration) audio.currentTime = (seekEl.value / 1000) * audio.duration;
+    seeking = false;
+  });
+
+  audio.addEventListener('timeupdate', function () {
+    timeEl.textContent = mmss(audio.currentTime) + ' / ' + mmss(audio.duration);
+    if (!seeking && audio.duration) {
+      seekEl.value = Math.round((audio.currentTime / audio.duration) * 1000);
     }
   });
+
+  audio.addEventListener('ended', function () {
+    play(current + 1 >= TRACKS.length ? 0 : current + 1);
+  });
+
+  if (noteEl) {
+    noteEl.textContent =
+      'Треков в списке: ' + TRACKS.length +
+      '. Названия и ссылки правятся в начале файла script.js (массив TRACKS).';
+  }
 })();
