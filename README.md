@@ -1,2 +1,22 @@
-- 👋 Hi, you can call me tolstovka.
-- 👀 I am interested in creating private minecraft servers and writing plugins.
+# www.nysha4real.com
+
+Личный сайт **nysha4real** в стилистике артхаус-сайтов 2010-х (deep-fried / MLG / sw4g).
+
+## Файлы
+- `index.html` — разметка страницы (хедер с убегающим заголовком, hero, соцсети, треки, галерея, подвал)
+- `style.css` — все стили и анимации
+- `script.js` — убегающий заголовок, плавающие мемы, курсор-трейл, счётчик, кнопка музыки
+- `assets/img/` — картинки (у мемов-вырезок вырезан белый фон)
+
+## Что нужно доложить
+1. **Маскот.** Сейчас в центре hero — заглушка `assets/img/mascot.png`.
+   Замени этот файл на арт маскота (PNG с прозрачным фоном) — больше ничего править не надо.
+2. **Фоновая музыка (опционально).** Положи трек в `assets/audio/bg.mp3` —
+   кнопка «♪ MUSIC» внизу справа заработает автоматически.
+
+## Соцсети
+YouTube · Telegram · Spotify · TikTok · Steam · SoundCloud · Instagram.
+
+## Хостинг
+Статика без зависимостей — можно открыть `index.html` локально или залить на GitHub Pages
+(Settings → Pages → ветка). Блок треков подтягивает обложки/названия/плеер прямо с SoundCloud.

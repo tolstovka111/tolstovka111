@@ -1,0 +1,257 @@
+/* ============================================================
+   nysha4real.com  —  2010s deep-fried / MLG artcore stylesheet
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --hot: #ff00e6;
+  --cyan: #00ffff;
+  --lime: #39ff14;
+  --yellow: #fff600;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard", cursive;
+  color: #fff;
+  overflow-x: hidden;
+  cursor: url("assets/img/dealwithit.png") 24 12, auto;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,0,230,.15) 0 22px, rgba(0,255,255,.15) 22px 44px),
+    #05000f;
+  animation: bgHue 6s linear infinite;
+}
+@keyframes bgHue { to { filter: hue-rotate(360deg); } }
+
+/* full-page animated starfield/rainbow layer behind everything */
+#skybg {
+  position: fixed; inset: 0; z-index: -3;
+  background:
+    radial-gradient(circle at 20% 30%, #ff00e6 0, transparent 40%),
+    radial-gradient(circle at 80% 20%, #00e5ff 0, transparent 40%),
+    radial-gradient(circle at 50% 80%, #39ff14 0, transparent 45%),
+    linear-gradient(135deg, #12002e, #001a2e 50%, #2e0025);
+  animation: skyMove 18s ease-in-out infinite alternate;
+}
+@keyframes skyMove { to { filter: hue-rotate(180deg) saturate(1.6); } }
+
+#tilebg {
+  position: fixed; inset: 0; z-index: -2; opacity: .12;
+  background: url("assets/img/smiley-collage.jpg");
+  background-size: 220px;
+  animation: tileScroll 40s linear infinite;
+}
+@keyframes tileScroll { to { background-position: 1000px 1000px; } }
+
+/* ---------- WordArt helper ---------- */
+.wordart {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-style: italic;
+  letter-spacing: 1px;
+  background: linear-gradient(#fff, #ffe600 40%, #ff8a00 55%, #b40000);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 4px 4px 0 #000, 8px 8px 0 rgba(0,0,0,.4);
+}
+.rainbow-text {
+  background: linear-gradient(90deg,#ff0000,#ff8a00,#fff600,#39ff14,#00e5ff,#7a00ff,#ff00e6);
+  background-size: 400% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1.5px #000;
+  animation: rainbowMove 3s linear infinite;
+}
+@keyframes rainbowMove { to { background-position: 400% 0; } }
+.blink { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+
+/* ============================================================
+   HEADER  (sticky, always visible) with dodging title
+   ============================================================ */
+header {
+  position: sticky; top: 0; z-index: 999;
+  height: 92px;
+  background: repeating-linear-gradient(90deg,#000 0 18px,#111 18px 36px);
+  border-bottom: 5px ridge var(--hot);
+  box-shadow: 0 0 24px #ff00e6, 0 6px 18px #000;
+  overflow: hidden;
+}
+/* running strip inside header */
+.head-strip {
+  position: absolute; top: 4px; left: 0; width: 100%;
+  font-family: Impact, sans-serif; font-size: 13px; letter-spacing: 3px;
+  color: var(--lime); white-space: nowrap;
+}
+#dodge-wrap {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+#dodge {
+  position: relative;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: 900; font-style: italic;
+  font-size: clamp(20px, 4.4vw, 46px);
+  text-decoration: none; white-space: nowrap;
+  padding: 4px 14px;
+  transition: transform .18s cubic-bezier(.2,1.4,.4,1);
+  background: linear-gradient(#fff,#ffe600 45%,#ff6a00 60%,#c00000);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 3px 3px 0 #000;
+  will-change: transform;
+}
+
+/* ============================================================
+   FLOATING DECOR LAYER (fixed, drifting memes)
+   ============================================================ */
+#floaters { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.floater {
+  position: absolute; width: 90px; opacity: .9;
+  filter: drop-shadow(0 0 6px #000);
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(0) rotate(0deg); }
+  50%  { transform: translateY(-40px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+.spin { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+main { position: relative; z-index: 5; }
+section { padding: 46px 16px; position: relative; }
+
+.section-title {
+  text-align: center; font-size: clamp(30px, 6vw, 68px);
+  margin-bottom: 26px;
+}
+
+/* ---- HERO ---- */
+#hero { text-align: center; padding-top: 30px; }
+#hero h1 { font-size: clamp(40px, 9vw, 120px); line-height: .95; }
+#sw4g {
+  font-size: clamp(50px, 14vw, 190px);
+  transform: rotate(-6deg);
+  animation: swagPulse .6s ease-in-out infinite alternate;
+}
+@keyframes swagPulse { to { transform: rotate(-6deg) scale(1.06); } }
+.mascot-stage {
+  position: relative; display: inline-block; margin: 10px auto;
+}
+#mascot {
+  width: min(340px, 74vw);
+  filter: drop-shadow(0 0 18px var(--cyan)) drop-shadow(0 0 34px var(--hot));
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(-16px) rotate(2deg); } }
+.mascot-stage .halo {
+  position: absolute; top: 50%; left: 50%; width: 130%; height: 130%;
+  transform: translate(-50%,-50%); z-index: -1; border-radius: 50%;
+  background: conic-gradient(#ff0000,#ff8a00,#fff600,#39ff14,#00e5ff,#7a00ff,#ff00e6,#ff0000);
+  filter: blur(26px); opacity: .8; animation: spin 5s linear infinite;
+}
+.nyan { position: absolute; width: 200px; top: 6%; }
+.tag-line {
+  font-family: Impact, sans-serif; font-size: clamp(16px,3vw,26px);
+  color: var(--lime); text-shadow: 2px 2px 0 #000; margin-top: 8px;
+}
+
+/* retro window frame */
+.win {
+  max-width: 820px; margin: 0 auto 22px;
+  background: #000; border: 3px solid var(--cyan);
+  box-shadow: 0 0 0 3px #000, 0 0 22px var(--cyan), 8px 8px 0 rgba(255,0,230,.5);
+}
+.win-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: linear-gradient(90deg,#7a00ff,#ff00e6);
+  color: #fff; font-family: Tahoma, sans-serif; font-weight: bold;
+  padding: 4px 8px; font-size: 14px;
+}
+.win-bar .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #000; }
+.win-body { padding: 16px; font-size: 17px; line-height: 1.5; }
+.win-body b { color: var(--yellow); }
+
+/* ---- SOCIALS ---- */
+.social-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  max-width: 960px; margin: 0 auto;
+}
+.social {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 150px; height: 130px; text-decoration: none; color: #fff;
+  border: 3px solid #000; border-radius: 14px;
+  background: linear-gradient(160deg,#1a0033,#33001f);
+  box-shadow: 0 0 14px var(--hot), inset 0 0 18px rgba(255,255,255,.08);
+  font-family: Impact, sans-serif; font-size: 20px; letter-spacing: 1px;
+  transition: transform .15s, box-shadow .15s;
+  position: relative; overflow: hidden;
+}
+.social:hover { transform: scale(1.12) rotate(-3deg); box-shadow: 0 0 26px var(--cyan); }
+.social img { width: 66px; height: 66px; object-fit: contain; }
+.social span { text-shadow: 2px 2px 0 #000; margin-top: 6px; }
+.social .emoji { font-size: 52px; line-height: 1; }
+.yt   { background: linear-gradient(160deg,#3a0000,#ff0000); }
+.tg   { background: linear-gradient(160deg,#003a5a,#29a9eb); }
+.sp   { background: linear-gradient(160deg,#003d1f,#1db954); }
+.tt   { background: linear-gradient(160deg,#111,#25f4ee 140%); }
+.st   { background: linear-gradient(160deg,#0b1a2a,#1b2838); }
+.sc   { background: linear-gradient(160deg,#5a1a00,#ff5500); }
+.ig   { background: linear-gradient(160deg,#833ab4,#fd1d1d 50%,#fcb045); }
+
+/* ---- TRACKS ---- */
+#tracks .win { max-width: 720px; }
+.sc-frame { border: 4px ridge var(--yellow); background:#000; padding: 6px; }
+.sc-frame iframe { display:block; width:100%; border:0; background:#111; }
+.tracks-note { text-align:center; color:var(--cyan); font-size:14px; margin-top:10px; }
+
+/* ---- GALLERY ---- */
+.gallery { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; max-width:900px; margin:0 auto; }
+.gallery img {
+  width: 150px; height: 150px; object-fit: cover;
+  border: 4px double var(--hot); border-radius: 8px;
+  box-shadow: 0 0 14px var(--cyan);
+  transition: transform .2s;
+}
+.gallery img:nth-child(even){ transform: rotate(4deg); }
+.gallery img:nth-child(odd){ transform: rotate(-4deg); }
+.gallery img:hover { transform: scale(1.35) rotate(0); z-index:20; position:relative; }
+
+/* ---- MUSIC / counter widgets ---- */
+#music-btn {
+  position: fixed; right: 12px; bottom: 12px; z-index: 900;
+  font-family: Impact, sans-serif; font-size: 18px;
+  padding: 10px 14px; color:#000; cursor:pointer;
+  background: var(--yellow); border: 3px outset #fff; border-radius: 8px;
+  box-shadow: 0 0 14px var(--yellow);
+}
+.counter {
+  display:inline-block; font-family: "Courier New", monospace;
+  background:#000; color:var(--lime); border:2px solid var(--lime);
+  padding:2px 8px; letter-spacing:3px; font-size:18px;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  position: relative; z-index: 5; text-align: center;
+  padding: 40px 16px 60px;
+  background: repeating-linear-gradient(90deg,#000 0 18px,#160016 18px 36px);
+  border-top: 5px ridge var(--hot);
+  margin-top: 30px;
+}
+footer .made {
+  font-family: Impact, sans-serif; font-size: clamp(20px,4vw,34px);
+}
+footer a { color: var(--cyan); text-decoration: none; }
+footer a:hover { color: var(--yellow); text-decoration: underline wavy; }
+
+marquee { display:block; }
+
+@media (max-width: 560px){
+  .social { width: 42%; }
+}
