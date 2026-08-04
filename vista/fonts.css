@@ -1,5 +1,15 @@
 /* Шрифты присланы заказчиком, лежат рядом со страницей */
 
+/* Pixeloid Sans — весь обычный текст, включая цены */
+@font-face {
+  font-family: 'Pixeloid Sans';
+  src: url(fonts/pixeloid.woff2) format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* CHAOS16 — строка на первом экране */
 @font-face {
   font-family: 'CHAOS16';
   src: url(fonts/chaos16.woff2) format('woff2');
@@ -8,23 +18,12 @@
   font-display: block;
 }
 
-/* Chekhov: в шрифте есть только заглавная кириллица и цифры,
-   поэтому весь текст на странице набирается в верхнем регистре */
+/* Chekhov — навигация, каталог с категориями и ссылка «Смотреть каталог».
+   В шрифте только заглавная кириллица и цифры, поэтому там стоит капитель. */
 @font-face {
   font-family: 'Chekhov';
   src: url(fonts/chekhov.woff2) format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: block;
-}
-
-/* подстраховка для латиницы и знаков, которых в Chekhov нет: USB-C, dpi, %, ₽ */
-@font-face {
-  font-family: 'Advaken Sans Expanded';
-  src: url(fonts/advaken.woff2) format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  /* выравниваем рост латиницы под высокие капители Chekhov */
-  size-adjust: 150%;
 }

@@ -22,7 +22,7 @@
       <a class="nav__link" href="#catalog">Новинки</a>
       <a class="nav__link" href="#bundle">Распродажа</a>
       <a class="nav__link" href="#footer">Доставка</a>
-      <a class="nav__link nav__link--cart" href="#catalog">Корзина 3</a>
+      <a class="nav__link nav__link--cart" href="#catalog">Корзина <span class="cart-count">3</span></a>
     </nav>
   </div>
 </header>
@@ -32,7 +32,10 @@
 <section class="hero">
   <div class="wrap hero__inner">
     <div class="hero__text">
-      <p class="chaos">VISTA - прошлое будущее.</p>
+      <p class="chaos">
+        <img class="chaos__logo" src="assets/logo.webp" alt="VISTA" width="760" height="331">
+        <span>- прошлое будущее.</span>
+      </p>
       <p class="hero__lede">Периферия, которая выглядит как ваш первый компьютер,
         а работает как последний. Прозрачный пластик, кислотные наклейки, скруглённые кнопки.
         Внутри сенсоры на 12 000 точек, разъём USB-C и батарея на 40 часов.</p>
@@ -44,8 +47,10 @@
       </ul>
     </div>
     <div class="hero__art">
-      <img src="assets/mouse.webp" alt="Мышь VISTA Bubble Mouse 2.0" width="622" height="776">
-      <p class="hero__tag"><b>Bubble Mouse 2.0</b><span>2 490 ₽</span></p>
+      <div class="erase" id="erase">
+        <img src="assets/keyboard-wired.webp" alt="Клавиатура VISTA Retro Click 104" width="776" height="616">
+      </div>
+      <p class="hero__tag"><b>Retro Click 104</b><span>6 990 ₽</span></p>
     </div>
   </div>
 </section>
@@ -214,6 +219,104 @@
     <span>Прошлое будущее для вашего стола.</span>
   </div>
 </footer>
+
+<script>
+  /* Клавиатура на первом экране: под курсором картинка плавно исчезает
+     мягким кругом, а стоит увести курсор — так же плавно зарастает обратно. */
+  (function () {
+    var box = document.getElementById('erase');
+    if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var img = box.querySelector('img');
+
+    var view, mask, vctx, mctx, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, radius = 0;
+    var px = -1, py = -1, inside = false, level = 0, raf = 0, last = 0;
+
+    var ADD = 0.075;      // насколько за кадр стирается пятно под курсором
+    var FADE_IN = 0.045;  // фоновое зарастание, пока курсор на картинке
+    var FADE_OUT = 0.14;  // быстрое зарастание, когда курсор ушёл
+
+    function build() {
+      var r = img.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      w = Math.round(r.width); h = Math.round(r.height);
+      radius = Math.max(70, Math.min(w, h) * 0.34);
+      if (!view) {
+        view = document.createElement('canvas');
+        view.className = 'erase__canvas';
+        box.appendChild(view);
+        mask = document.createElement('canvas');
+        vctx = view.getContext('2d');
+        mctx = mask.getContext('2d');
+      }
+      view.width = mask.width = Math.round(w * dpr);
+      view.height = mask.height = Math.round(h * dpr);
+      view.style.width = mask.style.width = w + 'px';
+      view.style.height = h + 'px';
+      vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      box.classList.add('erase--live');
+      paint();
+      return true;
+    }
+
+    function paint() {
+      vctx.setTransform(1, 0, 0, 1, 0, 0);
+      vctx.clearRect(0, 0, view.width, view.height);
+      vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      vctx.globalCompositeOperation = 'source-over';
+      vctx.drawImage(img, 0, 0, w, h);
+      vctx.globalCompositeOperation = 'destination-out';
+      vctx.drawImage(mask, 0, 0, w, h);
+      vctx.globalCompositeOperation = 'source-over';
+    }
+
+    function frame(now) {
+      raf = 0;
+      var dt = last ? Math.min((now - last) / 16.7, 3) : 1;
+      last = now;
+
+      // равномерное зарастание всей картинки
+      var fade = 1 - Math.pow(1 - (inside ? FADE_IN : FADE_OUT), dt);
+      mctx.globalCompositeOperation = 'destination-out';
+      mctx.fillStyle = 'rgba(0,0,0,' + fade + ')';
+      mctx.fillRect(0, 0, w, h);
+      level *= (1 - fade);
+
+      // мягкое пятно под курсором
+      if (inside && px >= 0) {
+        var a = 1 - Math.pow(1 - ADD, dt);
+        var g = mctx.createRadialGradient(px, py, 0, px, py, radius);
+        g.addColorStop(0, 'rgba(255,255,255,' + a + ')');
+        g.addColorStop(0.45, 'rgba(255,255,255,' + a * 0.72 + ')');
+        g.addColorStop(0.75, 'rgba(255,255,255,' + a * 0.28 + ')');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        mctx.globalCompositeOperation = 'lighter';
+        mctx.fillStyle = g;
+        mctx.fillRect(0, 0, w, h);
+        level = Math.min(1, level + a);
+      }
+
+      paint();
+      if (inside || level > 0.004) raf = requestAnimationFrame(frame);
+      else { last = 0; mctx.clearRect(0, 0, w, h); paint(); }
+    }
+
+    function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+
+    box.addEventListener('pointermove', function (e) {
+      var r = view.getBoundingClientRect();
+      px = e.clientX - r.left;
+      py = e.clientY - r.top;
+      inside = true;
+      wake();
+    });
+    box.addEventListener('pointerleave', function () { inside = false; wake(); });
+
+    if (img.complete) build(); else img.addEventListener('load', build);
+    window.addEventListener('resize', function () { if (view) build(); });
+  })();
+</script>
 
 </body>
 </html>
