@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISTA — периферия в стиле 2000-х</title>
+<meta name="description" content="VISTA — магазин современной компьютерной периферии в стиле 2000-х: мыши, клавиатуры, консоли, плееры и камеры.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#catalog">К каталогу</a>
+
+<div class="desktop">
+
+<!-- ============ ПАНЕЛЬ ============ -->
+<header class="toolbar">
+  <div class="toolbar__inner">
+    <a class="logo" href="#" aria-label="VISTA — на главную">
+      <svg viewBox="0 0 268 104" role="img" aria-label="VISTA">
+        <defs>
+          <linearGradient id="rim" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#FF3B6B"/>
+            <stop offset=".22" stop-color="#FFC01E"/>
+            <stop offset=".45" stop-color="#7DE86A"/>
+            <stop offset=".68" stop-color="#3FC4FF"/>
+            <stop offset=".85" stop-color="#9A6BFF"/>
+            <stop offset="1" stop-color="#FF5FA8"/>
+          </linearGradient>
+          <linearGradient id="banner" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3A1D74"/>
+            <stop offset=".45" stop-color="#1E2A85"/>
+            <stop offset="1" stop-color="#65269B"/>
+          </linearGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".38" stop-color="#CDEDFF"/>
+            <stop offset=".52" stop-color="#4FA6EC"/>
+            <stop offset=".78" stop-color="#BFE7FF"/>
+            <stop offset="1" stop-color="#E8F7FF"/>
+          </linearGradient>
+          <linearGradient id="tag" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FF6A4D"/>
+            <stop offset="1" stop-color="#D6190F"/>
+          </linearGradient>
+          <g id="spark">
+            <path d="M0-7Q1.1-1.1 7 0Q1.1 1.1 0 7Q-1.1 1.1-7 0Q-1.1-1.1 0-7Z"/>
+          </g>
+        </defs>
+        <g transform="rotate(-4 134 56)">
+          <rect x="4" y="20" width="260" height="74" rx="26" fill="url(#rim)"/>
+          <rect x="10" y="26" width="248" height="62" rx="21" fill="url(#banner)"/>
+          <g fill="#fff" opacity=".9">
+            <use href="#spark" transform="translate(34,72) scale(.75)"/>
+            <use href="#spark" transform="translate(232,42) scale(.6)"/>
+            <use href="#spark" transform="translate(210,74) scale(.4)"/>
+            <use href="#spark" transform="translate(52,44) scale(.4)"/>
+          </g>
+          <g transform="translate(0,4)">
+            <text x="134" y="76" text-anchor="middle" class="logo__word"
+                  transform="skewX(-8) translate(9,0)">VISTA</text>
+          </g>
+          <g transform="translate(24,4)">
+            <rect x="0" y="0" width="96" height="30" rx="11" fill="#FFD23F"/>
+            <rect x="4" y="3" width="88" height="24" rx="8" fill="url(#tag)"/>
+            <text x="48" y="20" text-anchor="middle" class="logo__tag">VISTA</text>
+          </g>
+        </g>
+      </svg>
+    </a>
+
+    <nav class="nav" aria-label="Основное меню">
+      <a class="nav__link nav__link--on" href="#catalog">Каталог</a>
+      <a class="nav__link" href="#catalog">Новинки</a>
+      <a class="nav__link" href="#sale">Распродажа</a>
+      <a class="nav__link" href="#service">Доставка</a>
+      <a class="nav__link" href="#service">Поддержка</a>
+    </nav>
+
+    <form class="search" role="search" onsubmit="return false">
+      <label class="sr-only" for="q">Поиск по каталогу</label>
+      <input id="q" class="search__field" type="search" placeholder="мышь, клавиатура, плеер…">
+      <button class="search__go" type="submit">Найти</button>
+    </form>
+
+    <button class="cart" type="button">
+      <span class="cart__count">3</span>
+      <span class="cart__sum">12 470 ₽</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ БЕГУЩАЯ СТРОКА ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Доставка по России от 1 дня</span><b>◆</b>
+    <span>Бесплатно при заказе от 5 000 ₽</span><b>◆</b>
+    <span>Гарантия 2 года на всю периферию</span><b>◆</b>
+    <span>Собираем сетап под ключ</span><b>◆</b>
+    <span>Доставка по России от 1 дня</span><b>◆</b>
+    <span>Бесплатно при заказе от 5 000 ₽</span><b>◆</b>
+    <span>Гарантия 2 года на всю периферию</span><b>◆</b>
+    <span>Собираем сетап под ключ</span><b>◆</b>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
+<section class="wrap hero-wrap">
+  <div class="window hero">
+    <div class="window__bar">
+      <span class="window__title">vista_shop.exe — Главная</span>
+      <span class="window__dots"><i></i><i></i><i></i></span>
+    </div>
+    <div class="hero__body">
+      <div class="hero__text">
+        <p class="eyebrow">Периферия 2000-х · железо 2026 года</p>
+        <h1>Мышь как в детстве.<br>Начинка как в&nbsp;2026&#8209;м.</h1>
+        <p class="lede">Прозрачный пластик, кислотные наклейки и скруглённые кнопки — но внутри
+          сенсоры на 12 000 dpi, USB-C и батарея на 40 часов. Мы собираем периферию,
+          которая выглядит как ваш первый компьютер, а работает как последний.</p>
+        <div class="hero__cta">
+          <a class="btn btn--aqua" href="#catalog">Смотреть каталог</a>
+          <a class="btn btn--ghost" href="#sale">Собрать сетап</a>
+        </div>
+        <ul class="hero__facts">
+          <li><b>2 года</b> гарантии</li>
+          <li><b>1 день</b> доставка по Москве</li>
+          <li><b>14 дней</b> на возврат</li>
+        </ul>
+      </div>
+      <div class="hero__art">
+        <div class="hero__glow"></div>
+        <img src="assets/mouse.webp" alt="Оптическая мышь VISTA Bubble Mouse 2.0 с наклейками" width="622" height="776">
+        <div class="sticker sticker--price"><b>2 490 ₽</b><span>Bubble Mouse 2.0</span></div>
+        <div class="sticker sticker--hit">ХИТ<br>продаж</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАТЕГОРИИ ============ -->
+<section class="wrap" aria-label="Категории">
+  <div class="cats">
+    <a class="cat cat--on" href="#catalog"><span>Мыши</span><em>7 моделей</em></a>
+    <a class="cat" href="#catalog"><span>Клавиатуры</span><em>11 моделей</em></a>
+    <a class="cat" href="#catalog"><span>Консоли</span><em>6 моделей</em></a>
+    <a class="cat" href="#catalog"><span>Плееры</span><em>9 моделей</em></a>
+    <a class="cat" href="#catalog"><span>Камеры</span><em>4 модели</em></a>
+    <a class="cat" href="#catalog"><span>Коврики и кабели</span><em>23 позиции</em></a>
+  </div>
+</section>
+
+<!-- ============ КАТАЛОГ ============ -->
+<section class="wrap section" id="catalog">
+  <div class="section__head">
+    <h2>Каталог</h2>
+    <p>Всё на складе в Москве. Отгружаем в день заказа до 18:00.</p>
+    <div class="sort">
+      <button class="chip chip--on" type="button">Популярное</button>
+      <button class="chip" type="button">Сначала дешевле</button>
+      <button class="chip" type="button">Новинки</button>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0121</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/mouse.webp" alt="Мышь VISTA Bubble Mouse 2.0" loading="lazy" width="622" height="776">
+        <span class="flag flag--hit">хит</span>
+      </div>
+      <div class="card__meta">
+        <h3>Bubble Mouse 2.0</h3>
+        <p>Оптическая мышь, 12 000 dpi, USB-C, 6 кнопок</p>
+        <div class="card__buy">
+          <span class="price">2 490 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 24 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0344</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/keyboard-wired.webp" alt="Механическая клавиатура VISTA Retro Click 104" loading="lazy" width="776" height="616">
+      </div>
+      <div class="card__meta">
+        <h3>Retro Click 104</h3>
+        <p>Механика, свитчи Cream, ABS-колпачки, витой кабель</p>
+        <div class="card__buy">
+          <span class="price">6 990 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 12 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0502</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/console-pro.webp" alt="Портативная консоль VISTA Pocket Play Pro с картриджем" loading="lazy" width="759" height="776">
+        <span class="flag flag--sale">−19%</span>
+      </div>
+      <div class="card__meta">
+        <h3>Pocket Play Pro</h3>
+        <p>Консоль 5″, IPS 60 Гц, слот под картриджи, 4 000 игр</p>
+        <div class="card__buy">
+          <span class="price">12 900 ₽ <s>15 900 ₽</s></span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 8 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0777</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/player-vibe.webp" alt="MP3-плеер VISTA Vibe 2000" loading="lazy" width="616" height="776">
+        <span class="flag flag--new">новинка</span>
+      </div>
+      <div class="card__meta">
+        <h3>Vibe 2000</h3>
+        <p>MP3-плеер, 64 ГБ, FM-радио, 40 часов от заряда</p>
+        <div class="card__buy">
+          <span class="price">4 590 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 31 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0509</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/console-lite.webp" alt="Портативная консоль VISTA Pocket Play Lite" loading="lazy" width="776" height="752">
+      </div>
+      <div class="card__meta">
+        <h3>Pocket Play Lite</h3>
+        <p>Консоль 3,5″, 8 часов игры, вес 190 г, чехол в комплекте</p>
+        <div class="card__buy">
+          <span class="price">8 490 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 15 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0918</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/camera.webp" alt="Компактная камера VISTA SnapShot Z5" loading="lazy" width="775" height="729">
+      </div>
+      <div class="card__meta">
+        <h3>SnapShot Z5</h3>
+        <p>Компакт, 20 Мп, 5× зум, режим «плёнка 2004»</p>
+        <div class="card__buy">
+          <span class="price">14 900 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--few">Осталось 3 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0521</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/console-color.webp" alt="Портативная консоль VISTA Pocket Color" loading="lazy" width="534" height="776">
+      </div>
+      <div class="card__meta">
+        <h3>Pocket Color</h3>
+        <p>Консоль 2,8″ IPS, D-pad, картриджи, тёмный корпус</p>
+        <div class="card__buy">
+          <span class="price">7 190 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 19 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0781</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/player-micro.webp" alt="MP3-плеер VISTA MicroSound" loading="lazy" width="500" height="776">
+      </div>
+      <div class="card__meta">
+        <h3>MicroSound</h3>
+        <p>Плеер 32 ГБ, экран-моно, клипса, 20 часов музыки</p>
+        <div class="card__buy">
+          <span class="price">3 190 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 44 шт.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"><span>VST-0352</span><i></i><i></i><i></i></div>
+      <div class="card__shot">
+        <img src="assets/keyboard.webp" alt="Клавиатура VISTA Office Classic" loading="lazy" width="776" height="353">
+      </div>
+      <div class="card__meta">
+        <h3>Office Classic 104</h3>
+        <p>Мембранная, тихий ход, влагозащита, кабель 1,8 м</p>
+        <div class="card__buy">
+          <span class="price">3 290 ₽</span>
+          <button class="btn btn--aqua btn--sm" type="button">В корзину</button>
+        </div>
+        <p class="stock stock--in">На складе — 27 шт.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ РАСПРОДАЖА / КОМПЛЕКТ ============ -->
+<section class="wrap section" id="sale">
+  <div class="window bundle">
+    <div class="window__bar window__bar--hot">
+      <span class="window__title">setup_2004.zip — распродажа склада</span>
+      <span class="window__dots"><i></i><i></i><i></i></span>
+    </div>
+    <div class="bundle__body">
+      <div class="bundle__art">
+        <img class="bundle__kb" src="assets/keyboard.webp" alt="Клавиатура из комплекта" loading="lazy" width="776" height="353">
+        <img class="bundle__ms" src="assets/mouse.webp" alt="Мышь из комплекта" loading="lazy" width="622" height="776">
+      </div>
+      <div class="bundle__text">
+        <p class="eyebrow eyebrow--hot">Комплект недели</p>
+        <h2>Сетап «Рабочий стол&nbsp;2004»</h2>
+        <p class="lede">Клавиатура Office Classic 104 и мышь Bubble Mouse 2.0 в одной коробке.
+          Плюс коврик с градиентом и витой USB-кабель — их мы кладём просто так.</p>
+        <div class="bundle__price">
+          <span class="price price--xl">4 990 ₽</span>
+          <s>5 780 ₽</s>
+          <span class="save">выгода 790 ₽</span>
+        </div>
+        <div class="hero__cta">
+          <a class="btn btn--hot" href="#catalog">Забрать комплект</a>
+          <a class="btn btn--ghost" href="#service">Что внутри</a>
+        </div>
+        <p class="counter">Осталось <b>27</b> комплектов из 200</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ СЕРВИС ============ -->
+<section class="wrap section" id="service">
+  <div class="section__head">
+    <h2>Как мы работаем</h2>
+    <p>Без сюрпризов на кассе и без разговоров с ботами.</p>
+  </div>
+  <div class="feats">
+    <article class="feat">
+      <h3>Проверяем до отправки</h3>
+      <p>Каждое устройство включаем, прогоняем тест кнопок и сенсора, снимаем видео —
+        оно приходит вам вместе с трек-номером.</p>
+    </article>
+    <article class="feat">
+      <h3>Чиним у себя</h3>
+      <p>Свой сервис на Складочной: свитчи, энкодеры, аккумуляторы. Гарантийный ремонт —
+        в среднем 4 дня, подменное устройство на это время бесплатно.</p>
+    </article>
+    <article class="feat">
+      <h3>Отвечают люди</h3>
+      <p>Поддержка с 9:00 до 23:00 по Москве, в чате и по телефону. Средний ответ —
+        94 секунды, и это живой человек из отдела продаж.</p>
+    </article>
+    <article class="feat">
+      <h3>Возврат без объяснений</h3>
+      <p>14 дней, чтобы понять, ваша это мышь или нет. Забираем курьером сами,
+        деньги возвращаем в течение трёх дней.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__col footer__col--brand">
+      <p class="footer__word">VISTA</p>
+      <p>Магазин компьютерной периферии.<br>Москва, ул. Складочная, 3с1 — самовывоз ежедневно 10:00–21:00.</p>
+      <div class="badges">
+        <span class="badge badge--1">100% CYBER</span>
+        <span class="badge badge--2">MADE IN 2000s</span>
+        <span class="badge badge--3">NO ADS</span>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Каталог</h4>
+      <a href="#catalog">Мыши</a><a href="#catalog">Клавиатуры</a><a href="#catalog">Консоли</a>
+      <a href="#catalog">Плееры</a><a href="#catalog">Камеры</a>
+    </div>
+    <div class="footer__col">
+      <h4>Покупателю</h4>
+      <a href="#service">Доставка и оплата</a><a href="#service">Гарантия</a>
+      <a href="#service">Возврат</a><a href="#service">Оптом</a>
+    </div>
+    <div class="footer__col">
+      <h4>Связь</h4>
+      <a href="tel:+74951234567">+7 495 123-45-67</a>
+      <a href="mailto:hi@vista.shop">hi@vista.shop</a>
+      <p class="footer__note">Ежедневно 9:00–23:00</p>
+    </div>
+  </div>
+  <div class="statusbar">
+    <span>© 1999–2026 VISTA</span>
+    <span>Вы посетитель № <b>0148 927</b></span>
+    <span>Лучше всего смотрится в любом браузере</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
