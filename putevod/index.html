@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Путевод — путёвки в 38 стран</title>
-<meta name="description" content="Путевод — сервис покупки путёвок: горящие туры во Вьетнам, Таиланд и Грузию, подбор за 3 минуты, оплата частями и поддержка в поездке.">
+<meta name="description" content="Путевод — сервис покупки путёвок: горящие туры во Вьетнам, Таиланд и Грузию, подбор за 3 минуты, поддержка в поездке.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,57 +12,126 @@
 
 <a class="skip" href="#search">К поиску тура</a>
 
-<!-- ============ ШАПКА ============ -->
+<!-- флаги стран, один общий спрайт -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="flagClip"><rect x="0" y="0" width="60" height="40" rx="7"/></clipPath>
+  </defs>
+
+  <symbol id="fl-vn" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="40" fill="#DA251D"/>
+      <path fill="#FFCD00" d="m30 9 2.9 8.9h9.4l-7.6 5.5 2.9 9-7.6-5.6-7.6 5.6 2.9-9-7.6-5.5h9.4z"/>
+    </g>
+  </symbol>
+
+  <symbol id="fl-th" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="40" fill="#A51931"/>
+      <rect y="6.7" width="60" height="26.6" fill="#F4F5F8"/>
+      <rect y="13.3" width="60" height="13.4" fill="#2D2A4A"/>
+    </g>
+  </symbol>
+
+  <symbol id="fl-ge" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="40" fill="#fff"/>
+      <path fill="#FF0000" d="M25 0h10v40H25z"/>
+      <path fill="#FF0000" d="M0 15h60v10H0z"/>
+      <g fill="#FF0000">
+        <path d="M9 5h2.4v2.3H13.7v2.4H11.4V12H9V9.7H6.7V7.3H9z"/>
+        <path d="M46.3 5h2.4v2.3H51v2.4h-2.3V12h-2.4V9.7H44V7.3h2.3z"/>
+        <path d="M9 28h2.4v2.3h2.3v2.4h-2.3V35H9v-2.3H6.7v-2.4H9z"/>
+        <path d="M46.3 28h2.4v2.3H51v2.4h-2.3V35h-2.4v-2.3H44v-2.4h2.3z"/>
+      </g>
+    </g>
+  </symbol>
+
+  <symbol id="fl-tr" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="40" fill="#E30A17"/>
+      <circle cx="23" cy="20" r="10" fill="#fff"/>
+      <circle cx="26.5" cy="20" r="8" fill="#E30A17"/>
+      <path fill="#fff" d="m37 20 4.6-1.5-2.9-3.9v4.8L33.2 22l2.9 3.9v-4.8z"/>
+    </g>
+  </symbol>
+
+  <symbol id="fl-ae" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="13.3" fill="#00732F"/>
+      <rect y="13.3" width="60" height="13.4" fill="#fff"/>
+      <rect y="26.7" width="60" height="13.3" fill="#000"/>
+      <rect width="15" height="40" fill="#FF0000"/>
+    </g>
+  </symbol>
+
+  <symbol id="fl-eg" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="13.3" fill="#CE1126"/>
+      <rect y="13.3" width="60" height="13.4" fill="#fff"/>
+      <rect y="26.7" width="60" height="13.3" fill="#000"/>
+      <path fill="#C09300" d="M30 15.5c2.6 0 4.6 1.7 4.6 4 0 1.8-1 3.2-2.6 3.8l1.6 2.4h-7.2l1.6-2.4c-1.6-.6-2.6-2-2.6-3.8 0-2.3 2-4 4.6-4z"/>
+    </g>
+  </symbol>
+
+  <symbol id="fl-mv" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="40" fill="#D21034"/>
+      <rect x="11" y="7.5" width="38" height="25" fill="#007E3A"/>
+      <circle cx="32" cy="20" r="7.5" fill="#fff"/>
+      <circle cx="35" cy="20" r="6.4" fill="#007E3A"/>
+    </g>
+  </symbol>
+
+  <symbol id="fl-am" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="13.3" fill="#D90012"/>
+      <rect y="13.3" width="60" height="13.4" fill="#0033A0"/>
+      <rect y="26.7" width="60" height="13.3" fill="#F2A800"/>
+    </g>
+  </symbol>
+
+  <symbol id="fl-uz" viewBox="0 0 60 40">
+    <g clip-path="url(#flagClip)">
+      <rect width="60" height="12.6" fill="#0099B5"/>
+      <rect y="12.6" width="60" height="14.8" fill="#fff"/>
+      <rect y="27.4" width="60" height="12.6" fill="#1EB53A"/>
+      <rect y="12" width="60" height="1.4" fill="#CE1126"/>
+      <rect y="26.6" width="60" height="1.4" fill="#CE1126"/>
+      <circle cx="13" cy="6.3" r="4.2" fill="#fff"/>
+      <circle cx="15.2" cy="6.3" r="3.6" fill="#0099B5"/>
+      <g fill="#fff">
+        <circle cx="23" cy="3.4" r=".9"/><circle cx="27" cy="3.4" r=".9"/><circle cx="31" cy="3.4" r=".9"/>
+        <circle cx="21" cy="7" r=".9"/><circle cx="25" cy="7" r=".9"/><circle cx="29" cy="7" r=".9"/><circle cx="33" cy="7" r=".9"/>
+        <circle cx="23" cy="10.4" r=".9"/><circle cx="27" cy="10.4" r=".9"/><circle cx="31" cy="10.4" r=".9"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
 <header class="header">
   <div class="wrap header__inner">
-    <a class="logo" href="#" aria-label="Путевод — на главную">
-      <svg viewBox="0 0 300 92" role="img" aria-label="Путевод">
-        <defs>
-          <linearGradient id="letters" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FFFFFF"/>
-            <stop offset=".45" stop-color="#EAF6FF"/>
-            <stop offset=".72" stop-color="#9BD2FF"/>
-            <stop offset="1" stop-color="#2E7EE0"/>
-          </linearGradient>
-          <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#FFB03A"/>
-            <stop offset=".5" stop-color="#FF6A00"/>
-            <stop offset="1" stop-color="#E23C00"/>
-          </linearGradient>
-        </defs>
-        <text x="150" y="66" text-anchor="middle" class="logo__word">Путевод</text>
-      </svg>
+    <a class="logo" href="#">
+      <img src="assets/logo.webp" alt="Путевод" width="760" height="286">
     </a>
-
     <nav class="nav" aria-label="Основное меню">
       <a class="nav__link nav__link--on" href="#hot">Горящие туры</a>
       <a class="nav__link" href="#countries">Страны</a>
       <a class="nav__link" href="#how">Как это работает</a>
       <a class="nav__link" href="#reviews">Отзывы</a>
     </nav>
-
-    <div class="header__side">
-      <a class="header__phone" href="tel:+78005553535">8 800 555-35-35</a>
-      <button class="btn btn--soft btn--sm" type="button">Войти</button>
-    </div>
+    <a class="header__phone" href="tel:+78005553535">8 800 555-35-35</a>
   </div>
 </header>
 
 <main>
 
-<!-- ============ ГЕРОЙ ============ -->
 <section class="hero" id="search">
-  <div class="clouds" aria-hidden="true">
-    <span class="cloudy cloudy--1"></span>
-    <span class="cloudy cloudy--2"></span>
-    <span class="cloudy cloudy--3"></span>
-  </div>
-
   <div class="wrap hero__inner">
     <div class="hero__text">
       <p class="eyebrow">Туроператор · 38 стран · 2 400 отелей</p>
       <h1>Путёвка целиком: перелёт, отель и трансфер в одном чеке</h1>
-      <p class="lede">Показываем итоговую цену сразу — с багажом, страховкой и дорогой
+      <p class="lede">Показываем итоговую цену сразу, с багажом, страховкой и дорогой
         из аэропорта. Ничего не всплывёт на оплате.</p>
 
       <div class="hero__stats">
@@ -88,7 +157,6 @@
     </div>
   </div>
 
-  <!-- поиск -->
   <div class="wrap">
     <form class="finder" onsubmit="return false">
       <div class="finder__row">
@@ -108,31 +176,23 @@
           <span class="field__label">Туристы</span>
           <input class="field__input" type="text" value="2 взрослых">
         </label>
-        <button class="btn btn--orange finder__go" type="submit">Найти тур</button>
+        <button class="finder__go" type="submit">Найти тур</button>
       </div>
-      <div class="finder__row finder__row--tags">
-        <span class="finder__hint">Часто ищут:</span>
-        <button class="tag" type="button">всё включено</button>
-        <button class="tag" type="button">с детьми</button>
-        <button class="tag" type="button">первая линия</button>
-        <button class="tag" type="button">вылет в выходные</button>
-        <button class="tag" type="button">до 60 000 ₽</button>
-      </div>
+      <p class="finder__hint">Часто ищут: всё включено · с детьми · первая линия · вылет в выходные</p>
     </form>
   </div>
 </section>
 
-<!-- ============ ПОПУЛЯРНОЕ ============ -->
 <section class="section" id="hot">
   <div class="wrap">
     <div class="section__head">
       <div>
         <p class="eyebrow eyebrow--hot">Распродажа мест на сентябрь</p>
-        <h2>Популярно: вылеты из России</h2>
-        <p class="section__sub">Мы выкупили блоки мест заранее — поэтому цена ниже, чем у отелей напрямую.
+        <h2>Популярно, вылеты из России</h2>
+        <p class="section__sub">Мы выкупили блоки мест заранее, поэтому цена ниже, чем у отелей напрямую.
           Когда места закончатся, тур вернётся к обычной стоимости.</p>
       </div>
-      <div class="timer" role="timer">
+      <div class="timer">
         <span class="timer__label">До конца распродажи</span>
         <span class="timer__digits" id="countdown">00:00:00</span>
       </div>
@@ -140,146 +200,144 @@
 
     <div class="hot-grid">
 
-      <article class="deal deal--vn">
-        <div class="deal__art">
-          <span class="deal__sun"></span>
-          <span class="deal__wave"></span>
-          <span class="deal__off">−33%</span>
-          <img class="deal__icon" src="assets/heart.webp" alt="" width="536" height="495" loading="lazy">
-          <div class="deal__place">
-            <b>Вьетнам</b>
-            <span>Нячанг · 4★ первая линия</span>
+      <article class="deal">
+        <div class="deal__top">
+          <svg class="flag flag--lg"><use href="#fl-vn"></use></svg>
+          <div>
+            <h3>Вьетнам</h3>
+            <p class="deal__place">Нячанг, 4 звезды, первая линия</p>
           </div>
+          <span class="deal__off">33%</span>
         </div>
-        <div class="deal__body">
-          <ul class="deal__specs">
-            <li>Москва → Камрань, прямой рейс</li>
-            <li>10 ночей, всё включено</li>
-            <li>Вылет 14 сентября, есть места</li>
-          </ul>
-          <div class="deal__price">
-            <span class="was">118 400 ₽</span>
-            <span class="now">79 900 ₽</span>
-            <span class="per">за двоих, перелёт включён</span>
-          </div>
-          <div class="deal__foot">
-            <button class="btn btn--orange btn--sm" type="button">Забронировать</button>
-            <span class="left left--low">осталось 6 мест</span>
-          </div>
+        <ul class="deal__specs">
+          <li>Москва, Камрань, прямой рейс</li>
+          <li>10 ночей, всё включено</li>
+          <li>Вылет 14 сентября</li>
+        </ul>
+        <div class="deal__price">
+          <span class="was">118 400</span>
+          <span class="now">79 900</span>
         </div>
+        <p class="left left--low">Осталось 6 мест</p>
       </article>
 
-      <article class="deal deal--th">
-        <div class="deal__art">
-          <span class="deal__sun"></span>
-          <span class="deal__wave"></span>
-          <span class="deal__off">−28%</span>
-          <img class="deal__icon" src="assets/star.webp" alt="" width="499" height="536" loading="lazy">
-          <div class="deal__place">
-            <b>Таиланд</b>
-            <span>Пхукет · 4★ у пляжа Ката</span>
+      <article class="deal">
+        <div class="deal__top">
+          <svg class="flag flag--lg"><use href="#fl-th"></use></svg>
+          <div>
+            <h3>Таиланд</h3>
+            <p class="deal__place">Пхукет, 4 звезды, пляж Ката</p>
           </div>
+          <span class="deal__off">28%</span>
         </div>
-        <div class="deal__body">
-          <ul class="deal__specs">
-            <li>Москва → Пхукет, 1 пересадка</li>
-            <li>9 ночей, завтраки и ужины</li>
-            <li>Вылет 22 сентября, есть места</li>
-          </ul>
-          <div class="deal__price">
-            <span class="was">132 000 ₽</span>
-            <span class="now">94 500 ₽</span>
-            <span class="per">за двоих, перелёт включён</span>
-          </div>
-          <div class="deal__foot">
-            <button class="btn btn--orange btn--sm" type="button">Забронировать</button>
-            <span class="left">осталось 14 мест</span>
-          </div>
+        <ul class="deal__specs">
+          <li>Москва, Пхукет, одна пересадка</li>
+          <li>9 ночей, завтраки и ужины</li>
+          <li>Вылет 22 сентября</li>
+        </ul>
+        <div class="deal__price">
+          <span class="was">132 000</span>
+          <span class="now">94 500</span>
         </div>
+        <p class="left">Осталось 14 мест</p>
       </article>
 
-      <article class="deal deal--ge">
-        <div class="deal__art">
-          <span class="deal__sun"></span>
-          <span class="deal__wave"></span>
-          <span class="deal__off">−30%</span>
-          <img class="deal__icon" src="assets/cloud.webp" alt="" width="536" height="411" loading="lazy">
-          <div class="deal__place">
-            <b>Грузия</b>
-            <span>Батуми · 4★ с видом на море</span>
+      <article class="deal">
+        <div class="deal__top">
+          <svg class="flag flag--lg"><use href="#fl-ge"></use></svg>
+          <div>
+            <h3>Грузия</h3>
+            <p class="deal__place">Батуми, 4 звезды, вид на море</p>
           </div>
+          <span class="deal__off">30%</span>
         </div>
-        <div class="deal__body">
-          <ul class="deal__specs">
-            <li>Москва → Батуми, прямой рейс</li>
-            <li>7 ночей, завтраки</li>
-            <li>Вылет 9 сентября, есть места</li>
-          </ul>
-          <div class="deal__price">
-            <span class="was">58 900 ₽</span>
-            <span class="now">41 300 ₽</span>
-            <span class="per">за двоих, перелёт включён</span>
-          </div>
-          <div class="deal__foot">
-            <button class="btn btn--orange btn--sm" type="button">Забронировать</button>
-            <span class="left left--low">осталось 4 места</span>
-          </div>
+        <ul class="deal__specs">
+          <li>Москва, Батуми, прямой рейс</li>
+          <li>7 ночей, завтраки</li>
+          <li>Вылет 9 сентября</li>
+        </ul>
+        <div class="deal__price">
+          <span class="was">58 900</span>
+          <span class="now">41 300</span>
         </div>
+        <p class="left left--low">Осталось 4 места</p>
       </article>
 
     </div>
+    <p class="hot-note">Цены за двоих, перелёт и трансфер включены.</p>
   </div>
 </section>
 
-<!-- ============ БЕГУЩАЯ СТРОКА ============ -->
-<div class="ribbon" aria-hidden="true">
-  <div class="ribbon__track">
-    <span>Оплата частями без процентов</span><b>●</b>
-    <span>Возврат тура до вылета</span><b>●</b>
-    <span>Страховка в подарок</span><b>●</b>
-    <span>Подбор за 3 минуты</span><b>●</b>
-    <span>Оплата частями без процентов</span><b>●</b>
-    <span>Возврат тура до вылета</span><b>●</b>
-    <span>Страховка в подарок</span><b>●</b>
-    <span>Подбор за 3 минуты</span><b>●</b>
-  </div>
-</div>
-
-<!-- ============ СТРАНЫ ============ -->
 <section class="section" id="countries">
   <div class="wrap">
     <div class="section__head">
       <div>
         <h2>Куда ещё летим этой осенью</h2>
-        <p class="section__sub">Цены — минимальные на ближайшие три недели, за двоих с перелётом.</p>
+        <p class="section__sub">Минимальные цены на ближайшие три недели, за двоих с перелётом.</p>
       </div>
-      <a class="btn btn--soft" href="#search">Все 38 стран</a>
+      <a class="tlink" href="#search">Все 38 стран</a>
     </div>
 
     <div class="country-grid">
-      <a class="country country--tr" href="#search">
-        <b>Турция</b><span>Анталья · 7 ночей</span><em>от 62 400 ₽</em>
+
+      <a class="country" href="#search">
+        <div class="country__head">
+          <svg class="flag"><use href="#fl-tr"></use></svg>
+          <b>Турция</b>
+        </div>
+        <p>Анталья, 7 ночей, всё включено, вылет каждый день</p>
+        <span class="country__price">62 400</span>
       </a>
-      <a class="country country--ae" href="#search">
-        <b>ОАЭ</b><span>Дубай · 6 ночей</span><em>от 88 700 ₽</em>
+
+      <a class="country" href="#search">
+        <div class="country__head">
+          <svg class="flag"><use href="#fl-ae"></use></svg>
+          <b>ОАЭ</b>
+        </div>
+        <p>Дубай, 6 ночей, завтраки, экскурсия по городу в подарок</p>
+        <span class="country__price">88 700</span>
       </a>
-      <a class="country country--eg" href="#search">
-        <b>Египет</b><span>Хургада · 8 ночей</span><em>от 54 900 ₽</em>
+
+      <a class="country" href="#search">
+        <div class="country__head">
+          <svg class="flag"><use href="#fl-eg"></use></svg>
+          <b>Египет</b>
+        </div>
+        <p>Хургада, 8 ночей, всё включено, свой риф у отеля</p>
+        <span class="country__price">54 900</span>
       </a>
-      <a class="country country--lk" href="#search">
-        <b>Шри-Ланка</b><span>Бентота · 10 ночей</span><em>от 121 500 ₽</em>
+
+      <a class="country" href="#search">
+        <div class="country__head">
+          <svg class="flag"><use href="#fl-mv"></use></svg>
+          <b>Мальдивы</b>
+        </div>
+        <p>Атолл Мале, 10 ночей, домик на воде, трансфер катером</p>
+        <span class="country__price">121 500</span>
       </a>
-      <a class="country country--ab" href="#search">
-        <b>Абхазия</b><span>Гагра · 7 ночей</span><em>от 28 900 ₽</em>
+
+      <a class="country" href="#search">
+        <div class="country__head">
+          <svg class="flag"><use href="#fl-am"></use></svg>
+          <b>Армения</b>
+        </div>
+        <p>Ереван, 7 ночей, завтраки, поездка к Севану</p>
+        <span class="country__price">28 900</span>
       </a>
-      <a class="country country--uz" href="#search">
-        <b>Узбекистан</b><span>Самарканд · 5 ночей</span><em>от 46 200 ₽</em>
+
+      <a class="country" href="#search">
+        <div class="country__head">
+          <svg class="flag"><use href="#fl-uz"></use></svg>
+          <b>Узбекистан</b>
+        </div>
+        <p>Самарканд, 5 ночей, завтраки, гид по старому городу</p>
+        <span class="country__price">46 200</span>
       </a>
+
     </div>
   </div>
 </section>
 
-<!-- ============ КАК ЭТО РАБОТАЕТ ============ -->
 <section class="section" id="how">
   <div class="wrap">
     <div class="section__head">
@@ -295,17 +353,17 @@
         <div>
           <p class="step__no">Шаг 1</p>
           <h3>Выбираете тур</h3>
-          <p>Ставите бюджет и даты — подбираем варианты с реальными фото номеров
-            и честными отзывами тех, кто там был.</p>
+          <p>Ставите бюджет и даты, подбираем варианты с реальными фото номеров
+            и отзывами тех, кто там был.</p>
         </div>
       </li>
       <li class="step">
         <img src="assets/lock.webp" alt="" width="422" height="536" loading="lazy">
         <div>
           <p class="step__no">Шаг 2</p>
-          <h3>Платите 25%</h3>
-          <p>Бронь держится сразу, остальное — за 10 дней до вылета.
-            Оплата картой или частями, деньги на эскроу-счёте.</p>
+          <h3>Платите четверть</h3>
+          <p>Бронь держится сразу, остальное за 10 дней до вылета.
+            Оплата картой или частями, деньги на эскроу счёте.</p>
         </div>
       </li>
       <li class="step">
@@ -313,7 +371,7 @@
         <div>
           <p class="step__no">Шаг 3</p>
           <h3>Летите</h3>
-          <p>Ваучер, билеты и страховка приходят в чат. Менеджер на связи всю поездку —
+          <p>Ваучер, билеты и страховка приходят в чат. Менеджер на связи всю поездку,
             от стойки регистрации до обратного рейса.</p>
         </div>
       </li>
@@ -321,54 +379,52 @@
   </div>
 </section>
 
-<!-- ============ ПОЧЕМУ МЫ ============ -->
 <section class="section">
   <div class="wrap">
     <div class="perks">
       <article class="perk">
         <img src="assets/check.webp" alt="" width="521" height="536" loading="lazy">
-        <h3>Отель подтверждаем за 20 минут</h3>
-        <p>Не «заявка отправлена», а подтверждённая бронь с номером. Не подтвердили — вернём всё в тот же день.</p>
+        <h3>Отель за 20 минут</h3>
+        <p>Не заявка отправлена, а подтверждённая бронь с номером. Не подтвердили, вернём всё в тот же день.</p>
       </article>
       <article class="perk">
         <img src="assets/headphones.webp" alt="" width="483" height="536" loading="lazy">
         <h3>Поддержка в поездке</h3>
-        <p>Задержали рейс, не встретил трансфер, потерялся багаж — звоните в любое время, разбираемся мы.</p>
+        <p>Задержали рейс, не встретил трансфер, потерялся багаж. Звоните в любое время, разбираемся мы.</p>
       </article>
       <article class="perk">
         <img src="assets/message.webp" alt="" width="530" height="536" loading="lazy">
         <h3>Один менеджер от и до</h3>
-        <p>Тот же человек, что подбирал тур, ведёт вас до возвращения. Переписка сохраняется в личном кабинете.</p>
+        <p>Тот же человек, что подбирал тур, ведёт вас до возвращения. Переписка хранится в личном кабинете.</p>
       </article>
       <article class="perk">
         <img src="assets/flower.webp" alt="" width="536" height="506" loading="lazy">
         <h3>Возврат без штрафа</h3>
-        <p>Планы поменялись — отменяйте бронь за 14 дней до вылета и получайте деньги полностью.</p>
+        <p>Планы поменялись, отменяйте бронь за 14 дней до вылета и получайте деньги полностью.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ ОТЗЫВЫ ============ -->
 <section class="section" id="reviews">
   <div class="wrap">
     <div class="section__head">
       <div>
         <h2>Отзывы после поездки</h2>
-        <p class="section__sub">Собираем через две недели после возвращения — когда впечатления улеглись.</p>
+        <p class="section__sub">Собираем через две недели после возвращения, когда впечатления улеглись.</p>
       </div>
-      <span class="rating"><b>4,9</b> из 5 · 12 418 отзывов</span>
+      <span class="rating"><b>4,9</b> из 5 по 12 418 отзывам</span>
     </div>
 
     <div class="reviews">
       <figure class="review">
-        <blockquote>Улетели в Батуми вдвоём за 41 тысячу, номер оказался тем же, что на фото — с балконом
-          на море. Трансфер ждал с табличкой, хотя рейс задержали на два часа.</blockquote>
+        <blockquote>Улетели в Батуми вдвоём за 41 тысячу, номер оказался тем же, что на фото,
+          с балконом на море. Трансфер ждал с табличкой, хотя рейс задержали на два часа.</blockquote>
         <figcaption><b>Марина К.</b><span>Грузия, Батуми · июнь</span></figcaption>
       </figure>
       <figure class="review">
         <blockquote>Брали Нячанг с ребёнком. Менеджер сам предложил отель с мелким входом в воду
-          и детским меню — до этого мы неделю листали варианты и ничего не понимали.</blockquote>
+          и детским меню, до этого мы неделю листали варианты и ничего не понимали.</blockquote>
         <figcaption><b>Дмитрий и Ольга</b><span>Вьетнам, Нячанг · май</span></figcaption>
       </figure>
       <figure class="review">
@@ -380,19 +436,18 @@
   </div>
 </section>
 
-<!-- ============ ПОДПИСКА ============ -->
 <section class="section">
   <div class="wrap">
     <div class="subscribe">
       <img src="assets/megaphone.webp" alt="" width="512" height="536" loading="lazy">
       <div class="subscribe__text">
         <h2>Ловим горящие вылеты</h2>
-        <p>Раз в неделю присылаем 5 туров, которые подешевели сильнее всего. Без рекламы отелей и без спама.</p>
+        <p>Раз в неделю присылаем пять туров, которые подешевели сильнее всего. Без рекламы отелей и без спама.</p>
       </div>
       <form class="subscribe__form" onsubmit="return false">
         <label class="sr-only" for="mail">Электронная почта</label>
         <input id="mail" class="field__input field__input--solo" type="email" placeholder="вы@почта.ру">
-        <button class="btn btn--orange" type="submit">Подписаться</button>
+        <button class="finder__go" type="submit">Подписаться</button>
       </form>
     </div>
   </div>
@@ -400,12 +455,11 @@
 
 </main>
 
-<!-- ============ ПОДВАЛ ============ -->
 <footer class="footer">
   <div class="wrap footer__inner">
-    <div class="footer__col footer__col--brand">
-      <p class="footer__word">Путевод</p>
-      <p>Туроператор, реестровый номер РТО 024816.<br>Москва, Малая Дмитровка, 12 — ежедневно 10:00–21:00.</p>
+    <div class="footer__col">
+      <img class="footer__logo" src="assets/logo.webp" alt="Путевод" width="760" height="286" loading="lazy">
+      <p>Туроператор, реестровый номер РТО 024816.<br>Москва, Малая Дмитровка, 12, ежедневно с 10:00 до 21:00.</p>
       <a class="footer__phone" href="tel:+78005553535">8 800 555-35-35</a>
     </div>
     <div class="footer__col">
@@ -425,13 +479,13 @@
     </div>
   </div>
   <div class="wrap footer__bottom">
-    <span>© 2014–2026 Путевод</span>
+    <span>2014 — 2026 Путевод</span>
     <span>Цены указаны за двоих и включают перелёт, проживание и трансфер.</span>
   </div>
 </footer>
 
 <script>
-  // Обратный отсчёт до конца суток по Москве — распродажа заканчивается ночью.
+  // Обратный отсчёт до конца суток: распродажа заканчивается ночью.
   (function () {
     var out = document.getElementById('countdown');
     if (!out) return;
